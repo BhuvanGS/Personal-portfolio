@@ -1,18 +1,18 @@
-'use client'
+"use client";
 
-import { useState, useCallback } from 'react'
-import { useSearchParams } from 'next/navigation'
-import { IntroSequence } from '@/components/IntroSequence'
-import { CyberDashboard } from '@/components/dashboard/CyberDashboard'
+import { useState, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
+import { IntroSequence } from "@/components/IntroSequence";
+import { CyberDashboard } from "@/components/dashboard/CyberDashboard";
 
 export default function Home() {
-  const searchParams = useSearchParams()
-  const skipIntro = searchParams.get('skip') === '1'
-  const [showDashboard, setShowDashboard] = useState(skipIntro)
+  const searchParams = useSearchParams();
+  const skipIntro = searchParams.get("skip") === "1";
+  const [showDashboard, setShowDashboard] = useState(skipIntro);
 
   const handleIntroComplete = useCallback(() => {
-    setShowDashboard(true)
-  }, [])
+    setShowDashboard(true);
+  }, []);
 
   return (
     <main className="w-full min-h-screen bg-black">
@@ -24,5 +24,5 @@ export default function Home() {
         </div>
       )}
     </main>
-  )
+  );
 }

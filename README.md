@@ -19,11 +19,13 @@ The portfolio opens with a hacker-style intro sequence featuring terminal messag
 ## Features
 
 ### Intro Sequence
+
 - Animated terminal messages with FuzzyText effect
 - FaultyTerminal & LetterGlitch backgrounds
 - "ACCESSING TERM!NAL" reveal with DecryptedText memory address
 
 ### Cyber Dashboard
+
 - **CyberClock** — Real-time clock display
 - **SystemInfo** — Simulated system metrics panel
 - **Waves** — Interactive wave canvas with "explore ?" overlay
@@ -33,12 +35,14 @@ The portfolio opens with a hacker-style intro sequence featuring terminal messag
 - **SkillsRadar** — Skills visualization
 
 ### My World (`/world`)
+
 - **InfiniteMenu** — WebGL2 3D sphere menu with draggable navigation
 - Custom ScrambleText animation on menu items
 - 8 sections: Projects, Skills, Contact, Who Am I, LinkedIn, Interests, Education, Victories
 - Action buttons that navigate to external links, email, or internal pages
 
 ### Who Am I (`/world/whoami`)
+
 - Interactive ProfileCard with tilt effect
 - Personal photo with holographic card styling
 - Contact button integration
@@ -107,6 +111,7 @@ Monochrome cyberpunk — black, white, and grey with subtle glitch accents.
 ## Author
 
 **Bhuvan GS**
+
 - Email: gsbhuvan78@gmail.com
 - LinkedIn: [linkedin.com/in/bhuvan-gs](https://www.linkedin.com/in/bhuvan-gs)
 - Location: Bangalore, India

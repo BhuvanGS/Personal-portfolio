@@ -9,10 +9,11 @@ export function Hero() {
                 Full-Stack Developer
               </h1>
               <p className="text-xl text-muted-foreground">
-                Crafting beautiful, performant web experiences with modern technologies.
+                Crafting beautiful, performant web experiences with modern
+                technologies.
               </p>
             </div>
-            
+
             <div className="flex gap-4 pt-4">
               <a
                 href="#projects"
@@ -28,7 +29,7 @@ export function Hero() {
               </a>
             </div>
           </div>
-          
+
           <div className="hidden md:block">
             <div className="relative w-full aspect-square bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl border border-primary/20 flex items-center justify-center">
               <div className="text-center">
@@ -40,5 +41,5 @@ export function Hero() {
         </div>
       </div>
     </section>
-  )
+  );
 }

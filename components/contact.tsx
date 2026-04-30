@@ -1,53 +1,87 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
+import { useState } from "react";
 
 export function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  const [submitted, setSubmitted] = useState(false)
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
-  }
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
     // Here you would typically send the form data to a server
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    setFormData({ name: '', email: '', message: '' })
-    setTimeout(() => setSubmitted(false), 3000)
-  }
+    console.log("Form submitted:", formData);
+    setSubmitted(true);
+    setFormData({ name: "", email: "", message: "" });
+    setTimeout(() => setSubmitted(false), 3000);
+  };
 
   return (
     <section id="contact" className="py-20 px-6 border-t border-border">
       <div className="mx-auto max-w-2xl">
-        <h2 className="text-4xl font-bold text-foreground mb-12">Get In Touch</h2>
-        
+        <h2 className="text-4xl font-bold text-foreground mb-12">
+          Get In Touch
+        </h2>
+
         <div className="grid md:grid-cols-2 gap-12">
           <div className="space-y-8">
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">Let&apos;s Connect</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                Let&apos;s Connect
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                I&apos;m always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to get in touch!
+                I&apos;m always interested in hearing about new projects and
+                opportunities. Whether you have a question or just want to say
+                hi, feel free to get in touch!
               </p>
             </div>
 
             <div className="space-y-6">
               <div>
-                <h4 className="text-sm font-semibold text-primary mb-2">Email</h4>
-                <a href="mailto:hello@example.com" className="text-muted-foreground hover:text-primary transition-colors">
+                <h4 className="text-sm font-semibold text-primary mb-2">
+                  Email
+                </h4>
+                <a
+                  href="mailto:hello@example.com"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   hello@example.com
                 </a>
               </div>
-              
+
               <div>
-                <h4 className="text-sm font-semibold text-primary mb-3">Follow Me</h4>
+                <h4 className="text-sm font-semibold text-primary mb-3">
+                  Follow Me
+                </h4>
                 <div className="flex gap-4">
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">GitHub</a>
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">LinkedIn</a>
-                  <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Twitter</a>
+                  <a
+                    href="#"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="#"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="#"
+                    className="text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    Twitter
+                  </a>
                 </div>
               </div>
             </div>
@@ -55,7 +89,10 @@ export function Contact() {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-foreground mb-2"
+              >
                 Name
               </label>
               <input
@@ -71,7 +108,10 @@ export function Contact() {
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-foreground mb-2"
+              >
                 Email
               </label>
               <input
@@ -87,7 +127,10 @@ export function Contact() {
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+              <label
+                htmlFor="message"
+                className="block text-sm font-medium text-foreground mb-2"
+              >
                 Message
               </label>
               <textarea
@@ -118,5 +161,5 @@ export function Contact() {
         </div>
       </div>
     </section>
-  )
+  );
 }

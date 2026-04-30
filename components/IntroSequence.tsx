@@ -1,50 +1,50 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import LetterGlitch from './LetterGlitch'
-import FuzzyText from './FuzzyText'
-import DecryptedText from './DecryptedText'
-import FaultyTerminal from './FaultyTerminal'
+import { useState, useEffect } from "react";
+import LetterGlitch from "./LetterGlitch";
+import FuzzyText from "./FuzzyText";
+import DecryptedText from "./DecryptedText";
+import FaultyTerminal from "./FaultyTerminal";
 
 const MESSAGES = [
   ">_  Establishing Connection...",
   ">_  Bypassing Firewall...",
   ">_  Injecting Payload...",
-  ">_  SUCCESS !!!"
-]
+  ">_  SUCCESS !!!",
+];
 
 export function IntroSequence({ onComplete }: { onComplete: () => void }) {
-  const [currentMessageIndex, setCurrentMessageIndex] = useState(0)
-  const [showLetterGlitch, setShowLetterGlitch] = useState(false)
-  const [showContent, setShowContent] = useState(false)
-  const [isMounted, setIsMounted] = useState(false)
-  const [showFaultyTerminal, setShowFaultyTerminal] = useState(true)
+  const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
+  const [showLetterGlitch, setShowLetterGlitch] = useState(false);
+  const [showContent, setShowContent] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const [showFaultyTerminal, setShowFaultyTerminal] = useState(true);
 
   useEffect(() => {
-    setIsMounted(true)
-  }, [])
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     if (currentMessageIndex < MESSAGES.length) {
       const timer = setTimeout(() => {
-        setCurrentMessageIndex(prev => prev + 1)
-      }, 2500)
-      return () => clearTimeout(timer)
+        setCurrentMessageIndex((prev) => prev + 1);
+      }, 2500);
+      return () => clearTimeout(timer);
     } else {
       const timer = setTimeout(() => {
-        setShowLetterGlitch(true)
-        setShowFaultyTerminal(false)
+        setShowLetterGlitch(true);
+        setShowFaultyTerminal(false);
         setTimeout(() => {
-          setShowContent(true)
+          setShowContent(true);
           // Transition to dashboard after showing name
           setTimeout(() => {
-            onComplete()
-          }, 3500)
-        }, 3000)
-      }, 1000)
-      return () => clearTimeout(timer)
+            onComplete();
+          }, 3500);
+        }, 3000);
+      }, 1000);
+      return () => clearTimeout(timer);
     }
-  }, [currentMessageIndex, onComplete])
+  }, [currentMessageIndex, onComplete]);
 
   return (
     <div className="relative w-full min-h-screen bg-black overflow-hidden">
@@ -52,7 +52,7 @@ export function IntroSequence({ onComplete }: { onComplete: () => void }) {
       {showLetterGlitch && (
         <div className="absolute inset-0 z-0 opacity-25 animate-in fade-in duration-3000">
           <LetterGlitch
-            glitchColors={['#acb5b1', '#8b8b8b', '#7e7e7e']}
+            glitchColors={["#acb5b1", "#8b8b8b", "#7e7e7e"]}
             glitchSpeed={100}
             centerVignette={false}
             outerVignette={true}
@@ -63,7 +63,9 @@ export function IntroSequence({ onComplete }: { onComplete: () => void }) {
       )}
 
       {/* FaultyTerminal Background for terminal messages */}
-      <div className={`absolute inset-0 z-0 transition-opacity duration-1000 ${showFaultyTerminal ? 'opacity-20' : 'opacity-0'}`}>
+      <div
+        className={`absolute inset-0 z-0 transition-opacity duration-1000 ${showFaultyTerminal ? "opacity-20" : "opacity-0"}`}
+      >
         {isMounted && (
           <FaultyTerminal
             scale={1.5}
@@ -91,23 +93,25 @@ export function IntroSequence({ onComplete }: { onComplete: () => void }) {
       <div className="relative z-10 flex items-center justify-center min-h-screen">
         {!showContent && (
           <div className="text-center space-y-8">
-            {MESSAGES.slice(0, currentMessageIndex + 1).map((message, index) => (
-              <div key={index} className="flex justify-start pl-8">
-                <FuzzyText
-                  fontSize="clamp(1.5rem, 4vw, 2.5rem)"
-                  fontWeight={700}
-                  color="#ffffff"
-                  enableHover={true}
-                  baseIntensity={0.1}
-                  hoverIntensity={0.4}
-                  fuzzRange={15}
-                  direction="horizontal"
-                  className=""
-                >
-                  {message}
-                </FuzzyText>
-              </div>
-            ))}
+            {MESSAGES.slice(0, currentMessageIndex + 1).map(
+              (message, index) => (
+                <div key={index} className="flex justify-start pl-8">
+                  <FuzzyText
+                    fontSize="clamp(1.5rem, 4vw, 2.5rem)"
+                    fontWeight={700}
+                    color="#ffffff"
+                    enableHover={true}
+                    baseIntensity={0.1}
+                    hoverIntensity={0.4}
+                    fuzzRange={15}
+                    direction="horizontal"
+                    className=""
+                  >
+                    {message}
+                  </FuzzyText>
+                </div>
+              ),
+            )}
           </div>
         )}
 
@@ -145,5 +149,5 @@ export function IntroSequence({ onComplete }: { onComplete: () => void }) {
         )}
       </div>
     </div>
-  )
+  );
 }

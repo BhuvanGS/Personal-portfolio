@@ -1,48 +1,56 @@
 const projects = [
   {
     title: "E-Commerce Platform",
-    description: "Full-stack marketplace with real-time inventory management, payment processing, and admin dashboard.",
+    description:
+      "Full-stack marketplace with real-time inventory management, payment processing, and admin dashboard.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Stripe"],
-    year: "2024"
+    year: "2024",
   },
   {
     title: "Analytics Dashboard",
-    description: "Interactive analytics platform with real-time data visualization and custom reporting tools.",
+    description:
+      "Interactive analytics platform with real-time data visualization and custom reporting tools.",
     tags: ["React", "TailwindCSS", "D3.js", "Node.js"],
-    year: "2023"
+    year: "2023",
   },
   {
     title: "Design System",
-    description: "Comprehensive component library and design system documentation for enterprise clients.",
+    description:
+      "Comprehensive component library and design system documentation for enterprise clients.",
     tags: ["React", "Storybook", "TypeScript", "Figma"],
-    year: "2023"
+    year: "2023",
   },
   {
     title: "Mobile App",
-    description: "Cross-platform mobile application with offline-first architecture and real-time sync.",
+    description:
+      "Cross-platform mobile application with offline-first architecture and real-time sync.",
     tags: ["React Native", "Firebase", "Redux", "TypeScript"],
-    year: "2022"
+    year: "2022",
   },
   {
     title: "Content Management",
-    description: "Headless CMS with rich content editing capabilities and multi-language support.",
+    description:
+      "Headless CMS with rich content editing capabilities and multi-language support.",
     tags: ["Next.js", "MongoDB", "GraphQL", "Next.js"],
-    year: "2022"
+    year: "2022",
   },
   {
     title: "Social Network",
-    description: "Full-featured social platform with user authentication, feeds, and real-time notifications.",
+    description:
+      "Full-featured social platform with user authentication, feeds, and real-time notifications.",
     tags: ["Express.js", "React", "WebSocket", "PostgreSQL"],
-    year: "2021"
-  }
-]
+    year: "2021",
+  },
+];
 
 export function Projects() {
   return (
     <section id="projects" className="py-20 px-6 border-t border-border">
       <div className="mx-auto max-w-4xl">
-        <h2 className="text-4xl font-bold text-foreground mb-12">Featured Projects</h2>
-        
+        <h2 className="text-4xl font-bold text-foreground mb-12">
+          Featured Projects
+        </h2>
+
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, idx) => (
             <article
@@ -53,13 +61,15 @@ export function Projects() {
                 <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-sm text-muted-foreground mt-1">{project.year}</p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {project.year}
+                </p>
               </div>
-              
+
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 {project.description}
               </p>
-              
+
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag, tagIdx) => (
                   <span
@@ -75,5 +85,5 @@ export function Projects() {
         </div>
       </div>
     </section>
-  )
+  );
 }
